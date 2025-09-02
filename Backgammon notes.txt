@@ -1,0 +1,65 @@
+Need to figure out how the special first turn works after it says White/Black to play first using
+how do I get to the part where I select a piece and get it to move?
+working on redoing section, may have more questions when that is done...
+
+Put says to IM to player...
+
+Roll to see who goes first, it should be the dice to your right.
+
+If it is your turn click your dice to roll.
+(get rid of debug)
+(Doesn't roll for player after winning the roll, fix)
+-----------------------
+llSay2 will instantmessage any seated players
+
+init_board() sets up boardList from the white player perspective and empties OffBoardList
+Should it empty BarList as well?
+
+init_board2() sets up BoardList from black player perspective
+
+RemoveStone() creates a new list and replaces BoardList
+
+AddStone() creates a new list and replaces BoardList
+
+Arrange() appears to set the stones based on the number of stones and sets their position? and height.
+This seems to already be aware of difference between black and white positions.
+
+these represent tentative moves
+positionSilver1() // these use sharedposition() and pass in 
+positionSilver2() // numbers representing silver1,silver2,gold
+positionGold() // these markers are then moved
+
+fillLists() fills xList, wList and bList
+
+
+roll() seems to have a problem.  I think it just has logic copied from halfRoll
+since onceBlack and onceWhite are false to begin with, then they are set in halfRoll and you are only allowed to halfRoll once... for each color.
+So, I am ignoring that code in the roll
+
+seems like inside touch_start there is a determination based on turn to roll or halfRoll.
+I think it should be based on onceBlack and onceWhite for understandability
+ 
+
+
+-----------------
+default has
+init() sets up textures called in state_entry() of default
+
+touch_start() is where you can get reset menu (touching reset object)
+rolls and moves are made here
+turn is a key and set to NULL_KEY in init
+
+listen() these are currently only used for the menu
+timer()
+
+link_message() sets white or black key on sit - other script
+
+changed() NULLS white and black key when user stands
+
+
+move() toggles init_board() with init_board2() alternately
+and then calls refreshMove()
+    refreshMove calls Arrange(0,i)  for i looping from  0 to 23
+        Arrange([color 0=black, 1=white], position)
+
+

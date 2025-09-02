@@ -1,0 +1,10 @@
+Aux  backgammon - helper script to offload some memory usage
+backgammon - main script
+
+chair to left of white dice has black chair script
+chair to right of white dice has white chair script
+
+wdie1 is to right of wdie2 (looking from white die to black die)
+bdie1 is to right of bdie2  (looking from white die to black die)
+
+(do I want to change that for symmetry from players perspective?)

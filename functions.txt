@@ -1,0 +1,97 @@
+In Aux backgammon
+
+integer GetLinkNumber(string linkName) // linkName -> linkNumber
+ResetSeatedPlayers()
+setUpDie(string name)
+
+In backgammon
+
+lists for identifying stones/checkers
+BoardList
+OffBoardList
+BarList
+
+
+
+integer isWhite(string name)
+integer isBlack(string name)
+integer GetLinkNumber(string linkName) // linkName -> linkNumber
+float MIN(float x, float y)
+float MAX(float x, float y)
+integer InsidePolygon(list plist,vector p) returns inside/outside
+
+vector WorldFromUV(vector UVPos)
+vector UVFromWorld(vector World)
+vector ScaledFromUV(vector UV)
+float surfaceHeight()
+float local_surfaceHeight()
+
+init_board() // for white?
+
+init_board2() // for black?
+
+string RemoveStone(integer color, integer position)
+AddStone(string name, integer color, integer position)
+Arrange(integer color, integer position) // this uses llSetLinkPrimitiveParamsFast to position prim pieces
+
+positionSilver1(integer color, integer position)
+positionSilver2(integer color, integer position)
+positionGold(integer color, integer position)
+
+sharedposition(integer gs, integer color, integer position)
+    // this uses the gs parameter to determine what to move (gold, silver1 or silver2)
+    // the color parameter decides whether the position is relative to white or blacks position (symmetrical)
+    // position is the numerical position 0 through 23 relative to white or black, where 0 is the beginning and 23 the last one prior to bearoff position
+    // gs
+    // 0 gold
+    // 1 silver1
+    // 2 silver2
+    // color
+    //0 black
+    //1 white
+    //position is 0-23
+    
+
+fillLists()
+
+move()
+
+refreshMove() - calls arrange in a loop for black (hardcoded 0) since this is only from the perspective of black thats find, it could be called from the perspective of white, but either should work and do that same thing.
+
+llSay2( string message) IM black and white players
+    
+init()
+
+
+integer GetAgentLinkNumber(key avatar) //Gets the link number of a seated avatar
+
+menu(key user,string title,list buttons)//make dialog easy, pick a channel by itself and destroy it after 5 
+
+switchTurns()
+
+roll(key avatar)
+
+halfRoll(key avatar) // this is where play begins with each player rolling one die 
+
+halfRollFinish() // this restores the dice rolled for white and black to their original positions
+
+integer dieValue(string diename) // gets shwon value of die
+
+hideAll() // hides gold silver1/2 by setting position
+hideSilver1()
+hideSilver2()
+hideGold()
+
+
+integer UV2BoardList(vector here)
+integer name2BoardList(string name)
+integer isOpponent(integer position)
+integer isBeyondEnd(integer position)
+integer isAtEnd(integer position)
+integer isBearingOff(key color)
+
+myTurn(integer linkNumber, key linkKey, integer isHalfRoll)
+
+    // if isHalfRoll is true then we reuse the values d1 d2 or u1 u2 and use finishHalfRoll when done
+    // this logic needs to be called for taking turn after first roll somehow when white and black die are used for first roll
+    
